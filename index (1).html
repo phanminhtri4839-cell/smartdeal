@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SmartDeal - Demo mua sắm thông minh</title>
+<meta name="claude:search" content="SmartDeal là website demo mua sắm thông minh song ngữ Việt - Trung phồn thể. Người dùng tìm sản phẩm điện tử, so sánh giá giả lập giữa ba cửa hàng, lọc theo ngân sách bằng Đài tệ và hỏi trợ lý mua sắm mô phỏng. Giao diện sáng, thẻ sản phẩm và bảng giá. Giống một trang so sánh giá hoặc price comparison.">
+<style>
+*{box-sizing:border-box}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;background:#f4f7fb;color:#18233b;font:15px Arial,"Noto Sans TC",sans-serif}header{background:#172554;color:white;padding:16px max(16px,calc((100% - 1050px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-size:25px;font-weight:800}.logo span{color:#82e3dc}header small{display:block;color:#dbeafe;margin-top:3px}.wrap{max-width:1050px;margin:24px auto;padding:0 16px}.hero{background:linear-gradient(110deg,#e0f4f3,#edf0ff);padding:27px;border-radius:18px;margin-bottom:18px}.hero h1{margin:8px 0;color:#172554;font-size:32px}.hero p{line-height:1.6;color:#52617a}.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}.tab,button{border:0;border-radius:10px;padding:11px 14px;font-weight:700;cursor:pointer}.tab{background:white;color:#53617a;border:1px solid #e1e7f0;white-space:nowrap}.tab.active{background:#172554;color:white}.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid #e3e9f2;border-radius:16px;padding:20px;margin-bottom:15px}h2{color:#172554;margin:0 0 7px}.muted{color:#718096;font-size:13px;line-height:1.5}.row{display:flex;gap:9px;margin-top:14px}input,select{min-width:0;flex:1;padding:13px;border:1px solid #d5deeb;border-radius:10px;font-size:15px;background:white}.primary{background:#3157d5;color:white}.secondary{background:#edf1ff;color:#3157d5}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.item{border:1px solid #e3e9f2;border-radius:13px;padding:15px}.emoji{font-size:32px}.item h3{font-size:15px;margin:8px 0}.price{font-size:21px;font-weight:800;color:#172554}.tag{display:inline-block;background:#e1f8ed;color:#087a55;border-radius:20px;padding:5px 8px;font-size:11px;margin:7px 0}.table{width:100%;border-collapse:collapse;margin-top:15px}.table td,.table th{text-align:left;padding:12px 8px;border-bottom:1px solid #e6ebf2}.table th{font-size:12px;color:#718096;background:#f8faff}.best{color:#078b62;font-weight:800}.note{background:#f5f8ff;color:#64748b;border-radius:10px;padding:12px;margin-top:14px;font-size:12px;line-height:1.6}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tech{border:1px solid #e4eaf2;padding:15px;border-radius:12px}.chat{background:#f5f7ff;border-radius:13px;padding:15px;margin:14px 0;line-height:1.7}.reply{background:white;border:1px solid #dce4fa;border-radius:12px;padding:12px;margin-top:10px}.results{margin-top:15px}.recommend{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.empty{padding:16px;color:#718096;background:#f8faff;border-radius:10px;margin-top:14px}footer{text-align:center;color:#8792a5;padding:20px;font-size:12px}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.row{flex-direction:column}.hero h1{font-size:26px}.card{padding:16px}}@media(max-width:390px){.grid,.recommend{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div><div class="logo">Smart<span>Deal</span></div><small id="tagline">Mua sắm thông minh · Tiết kiệm hơn</small></div><button class="tab" id="languageButton">繁體中文</button></header>
+<main class="wrap">
+<section class="hero"><b id="eyebrow">TRỢ LÝ MUA SẮM THÔNG MINH</b><h1 id="heroTitle">Tìm giá tốt hơn.<br>Chi tiêu thông minh hơn.</h1><p id="heroText">Tìm sản phẩm, so sánh giá giữa các cửa hàng và chọn món phù hợp với ngân sách.</p></section>
+<nav class="tabs">
+<button class="tab active" data-tab="search" id="tabSearch">🔎 Tìm sản phẩm</button>
+<button class="tab" data-tab="compare" id="tabCompare">💰 So sánh giá</button>
+<button class="tab" data-tab="budget" id="tabBudget">🎯 Ngân sách</button>
+<button class="tab" data-tab="assistant" id="tabAssistant">🤖 Trợ lý AI</button>
+<button class="tab" data-tab="about" id="tabAbout">📘 Công nghệ</button>
+</nav>
+<section class="panel active" id="panel-search"><div class="card">
+<h2 id="searchTitle">Tìm kiếm sản phẩm</h2><div class="muted" id="searchDesc">Nhập tên sản phẩm, ví dụ tai nghe, chuột, bàn phím.</div>
+<div class="row"><input id="searchInput" placeholder="Nhập tên sản phẩm..."><button class="primary" id="searchButton">Tìm kiếm</button></div>
+<div class="results" id="searchResults"></div>
+</div></section>
+<section class="panel" id="panel-compare"><div class="card">
+<h2 id="compareTitle">So sánh giá</h2><div class="muted" id="compareDesc">Chọn sản phẩm để xem giá giả lập ở ba cửa hàng.</div>
+<div class="row"><select id="productSelect" aria-label="Chọn sản phẩm"></select><button class="primary" id="compareButton">So sánh ngay</button></div>
+<div id="compareResults"></div><div class="note" id="sampleNote">Đây là dữ liệu giả lập phục vụ thuyết trình, không phải giá bán trực tiếp.</div>
+</div></section>
+<section class="panel" id="panel-budget"><div class="card">
+<h2 id="budgetTitle">Gợi ý theo ngân sách</h2><div class="muted" id="budgetDesc">Nhập ngân sách bằng Đài tệ (NT$).</div>
+<div class="row"><input id="budgetInput" type="number" min="1" value="1500"><button class="primary" id="budgetButton">Tìm sản phẩm phù hợp</button></div><div id="budgetResults"></div>
+</div></section>
+<section class="panel" id="panel-assistant"><div class="card">
+<h2 id="assistantTitle">Trợ lý mua sắm AI</h2><div class="muted" id="assistantDesc">Nhập tên món đồ và ngân sách để nhận gợi ý mô phỏng.</div>
+<div class="chat"><div id="assistantGreeting">Xin chào! Bạn muốn mua món gì?</div><div class="reply" id="assistantReply">Ví dụ: tai nghe, ngân sách 1.000</div></div>
+<div class="row"><input id="assistantInput" placeholder="Ví dụ: tai nghe 1000"><button class="primary" id="assistantButton">Gửi câu hỏi</button></div>
+<div class="note" id="assistantNote">Trợ lý này dùng quy tắc mô phỏng, chưa kết nối mô hình AI thật.</div>
+</div></section>
+<section class="panel" id="panel-about"><div class="card">
+<h2 id="aboutTitle">Công nghệ sử dụng</h2><div class="two" style="margin-top:14px">
+<div class="tech"><b id="techA">📁 Cấu trúc tệp</b><p class="muted" id="techAd">Sắp xếp dữ liệu sản phẩm để dễ quản lý và tìm kiếm.</p></div>
+<div class="tech"><b id="techB">🗄️ Cơ sở dữ liệu</b><p class="muted" id="techBd">Lưu sản phẩm, cửa hàng và giá minh họa.</p></div>
+<div class="tech"><b id="techC">⚙️ Thuật toán</b><p class="muted" id="techCd">Tính giá sau giảm và tìm cửa hàng rẻ nhất.</p></div>
+<div class="tech"><b id="techD">🤖 Trí tuệ nhân tạo</b><p class="muted" id="techDd">Đưa ra gợi ý theo nhu cầu và ngân sách.</p></div></div>
+<div class="note" id="demoNote">Website demo không có thanh toán và không kết nối cửa hàng thật.</div>
+</div></section>
+<footer id="footer">SmartDeal · Bản demo thuyết trình</footer>
+</main>
+<script>
+(function(){
+"use strict";
+const products=[
+{id:1,vi:"Tai nghe Bluetooth",zh:"藍牙耳機",icon:"🎧",prices:[["Cửa hàng A",1290,10],["Cửa hàng B",1190,5],["Cửa hàng C",1390,20]]},
+{id:2,vi:"Chuột không dây",zh:"無線滑鼠",icon:"🖱️",prices:[["Cửa hàng A",590,5],["Cửa hàng B",520,0],["Cửa hàng C",650,15]]},
+{id:3,vi:"Bàn phím cơ",zh:"機械鍵盤",icon:"⌨️",prices:[["Cửa hàng A",1890,10],["Cửa hàng B",1750,5],["Cửa hàng C",1990,15]]},
+{id:4,vi:"Điện thoại thông minh",zh:"智慧型手機",icon:"📱",prices:[["Cửa hàng A",8990,5],["Cửa hàng B",8690,3],["Cửa hàng C",9290,10]]},
+{id:5,vi:"Pin sạc dự phòng",zh:"行動電源",icon:"🔋",prices:[["Cửa hàng A",790,10],["Cửa hàng B",750,5],["Cửa hàng C",820,0]]},
+{id:6,vi:"Máy tính xách tay",zh:"筆記型電腦",icon:"💻",prices:[["Cửa hàng A",22900,5],["Cửa hàng B",21900,3],["Cửa hàng C",23500,8]]}
+];
+const dict={
+vi:{tagline:"Mua sắm thông minh · Tiết kiệm hơn",eyebrow:"TRỢ LÝ MUA SẮM THÔNG MINH",heroTitle:"Tìm giá tốt hơn.<br>Chi tiêu thông minh hơn.",heroText:"Tìm sản phẩm, so sánh giá giữa các cửa hàng và chọn món phù hợp với ngân sách.",tabSearch:"🔎 Tìm sản phẩm",tabCompare:"💰 So sánh giá",tabBudget:"🎯 Ngân sách",tabAssistant:"🤖 Trợ lý AI",tabAbout:"📘 Công nghệ",searchTitle:"Tìm kiếm sản phẩm",searchDesc:"Nhập tên sản phẩm bằng tiếng Việt, ví dụ tai nghe, chuột, bàn phím.",searchPlaceholder:"Nhập tên sản phẩm...",searchButton:"Tìm kiếm",compareTitle:"So sánh giá",compareDesc:"Chọn sản phẩm để xem giá giả lập ở ba cửa hàng.",compareButton:"So sánh ngay",sampleNote:"Đây là dữ liệu giả lập phục vụ thuyết trình, không phải giá bán trực tiếp.",budgetTitle:"Gợi ý theo ngân sách",budgetDesc:"Nhập ngân sách bằng Đài tệ (NT$).",budgetButton:"Tìm sản phẩm phù hợp",assistantTitle:"Trợ lý mua sắm AI",assistantDesc:"Nhập tên món đồ và ngân sách để nhận gợi ý mô phỏng.",assistantGreeting:"Xin chào! Bạn muốn mua món gì?",assistantExample:"Ví dụ: tai nghe, ngân sách 1.000",assistantPlaceholder:"Ví dụ: tai nghe 1000",assistantButton:"Gửi câu hỏi",assistantNote:"Trợ lý này dùng quy tắc mô phỏng, chưa kết nối mô hình AI thật.",aboutTitle:"Công nghệ sử dụng",techA:"📁 Cấu trúc tệp",techAd:"Sắp xếp dữ liệu sản phẩm để dễ quản lý và tìm kiếm.",techB:"🗄️ Cơ sở dữ liệu",techBd:"Lưu sản phẩm, cửa hàng và giá minh họa.",techC:"⚙️ Thuật toán",techCd:"Tính giá sau giảm và tìm cửa hàng rẻ nhất.",techD:"🤖 Trí tuệ nhân tạo",techDd:"Đưa ra gợi ý theo nhu cầu và ngân sách.",demoNote:"Website demo không có thanh toán và không kết nối cửa hàng thật.",footer:"SmartDeal · Bản demo thuyết trình",searchEmpty:"Không tìm thấy sản phẩm. Hãy thử: tai nghe, chuột, bàn phím, điện thoại.",best:"Rẻ nhất",lowest:"Giá thấp nhất",shop:"Cửa hàng",original:"Giá gốc",discount:"Giảm giá",final:"Giá sau giảm",saving:"Bạn tiết kiệm được",noBudget:"Không có sản phẩm nào trong mức ngân sách này.",budgetMatch:"Sản phẩm phù hợp ngân sách",aiNoProduct:"Mình chưa nhận ra sản phẩm. Hãy nhập tai nghe, chuột, bàn phím, điện thoại, pin hoặc máy tính.",aiSuggest:"Mình gợi ý",aiCost:"Giá thấp nhất hiện có là",within:"Sản phẩm nằm trong ngân sách của bạn.",over:"Sản phẩm đang vượt ngân sách.",currency:"NT$",languageButton:"繁體中文"},
+zh:{tagline:"聰明購物 · 輕鬆省錢",eyebrow:"智慧購物小幫手",heroTitle:"找到更好的價格。<br>聰明安排每一筆花費。",heroText:"搜尋商品、比較不同商店的價格，並選擇符合預算的商品。",tabSearch:"🔎 搜尋商品",tabCompare:"💰 比較價格",tabBudget:"🎯 預算推薦",tabAssistant:"🤖 AI 購物助手",tabAbout:"📘 使用技術",searchTitle:"搜尋商品",searchDesc:"請輸入繁體中文商品名稱，例如耳機、滑鼠、鍵盤。",searchPlaceholder:"輸入商品名稱...",searchButton:"搜尋",compareTitle:"比較價格",compareDesc:"選擇商品，查看三家商店的模擬價格。",compareButton:"立即比較",sampleNote:"這些都是課堂展示用的模擬資料，並非即時售價。",budgetTitle:"依照預算推薦",budgetDesc:"請輸入預算金額（新臺幣 NT$）。",budgetButton:"尋找符合預算的商品",assistantTitle:"AI 購物助手",assistantDesc:"輸入商品名稱與預算，取得模擬購物建議。",assistantGreeting:"你好！你想買什麼商品呢？",assistantExample:"例如：耳機，預算 1000",assistantPlaceholder:"例如：耳機 1000",assistantButton:"送出問題",assistantNote:"此助手使用簡單規則模擬，尚未連接真正的 AI 模型。",aboutTitle:"使用技術",techA:"📁 檔案結構",techAd:"整理商品資料，方便管理與搜尋。",techB:"🗄️ 資料庫",techBd:"儲存商品、商店與示範價格。",techC:"⚙️ 演算法",techCd:"計算折扣後價格，並找出最低價商店。",techD:"🤖 人工智慧",techDd:"依照需求與預算提供購物建議。",demoNote:"本網站為展示用 Demo，沒有付款功能，也沒有連接真實商店。",footer:"SmartDeal · 專題展示 Demo",searchEmpty:"找不到商品。請試試：耳機、滑鼠、鍵盤、手機。",best:"最低價",lowest:"最低價格",shop:"商店",original:"原價",discount:"折扣",final:"折扣後價格",saving:"你可以省下",noBudget:"目前沒有符合此預算的商品。",budgetMatch:"符合預算的商品",aiNoProduct:"尚未辨識商品。請輸入耳機、滑鼠、鍵盤、手機、行動電源或筆電。",aiSuggest:"我推薦",aiCost:"目前最低價格是",within:"這項商品符合你的預算。",over:"這項商品超出你的預算。",currency:"NT$",languageButton:"Tiếng Việt"}
+};
+let lang="vi";
+const $=id=>document.getElementById(id);
+const tr=k=>dict[lang][k]||k;
+const name=p=>p[lang];
+const money=n=>tr("currency")+" "+Math.round(n).toLocaleString("en-US");
+function finalPrice(row){return Math.round(row[1]*(100-row[2])/100)}
+function lowest(p){return Math.min(...p.prices.map(finalPrice))}
+function renderSearch(){
+ const q=$("searchInput").value.trim().toLocaleLowerCase();
+ const found=products.filter(p=>(p.vi+" "+p.zh).toLocaleLowerCase().includes(q));
+ $("searchResults").innerHTML=found.length?'<div class="grid">'+found.map(p=>`<article class="item"><div class="emoji">${p.icon}</div><h3>${name(p)}</h3><div class="muted">${tr("lowest")}</div><div class="price">${money(lowest(p))}</div><span class="tag">${tr("best")}</span><br><button class="secondary" data-compare="${p.id}">${tr("tabCompare")}</button></article>`).join("")+'</div>':`<div class="empty">${tr("searchEmpty")}</div>`;
+ $("searchResults").querySelectorAll("[data-compare]").forEach(b=>b.addEventListener("click",()=>{switchTab("compare");$("productSelect").value=b.dataset.compare;renderCompare()}));
+}
+function populateSelect(){const old=$("productSelect").value;$("productSelect").innerHTML=products.map(p=>`<option value="${p.id}">${name(p)}</option>`).join("");if(old)$("productSelect").value=old}
+function renderCompare(){
+ const p=products.find(x=>x.id===Number($("productSelect").value))||products[0];
+ const rows=p.prices.map(r=>({shop:r[0],original:r[1],discount:r[2],final:finalPrice(r)})).sort((a,b)=>a.final-b.final);
+ $("compareResults").innerHTML=`<h3>${p.icon} ${name(p)}</h3><div style="overflow-x:auto"><table class="table"><thead><tr><th>${tr("shop")}</th><th>${tr("original")}</th><th>${tr("discount")}</th><th>${tr("final")}</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${lang==="vi"?r.shop:r.shop==="Cửa hàng A"?"商店 A":r.shop==="Cửa hàng B"?"商店 B":"商店 C"}</td><td>${money(r.original)}</td><td>${r.discount}%</td><td class="${i===0?"best":""}">${money(r.final)} ${i===0?"★ "+tr("best"):""}</td></tr>`).join("")}</tbody></table></div><div class="note">🏆 ${tr("saving")}: <b>${money(rows[rows.length-1].final-rows[0].final)}</b></div>`;
+}
+function renderBudget(){
+ const n=Number($("budgetInput").value);
+ if(!Number.isFinite(n)||n<=0){$("budgetResults").innerHTML=`<div class="empty">${tr("noBudget")}</div>`;return}
+ const list=products.filter(p=>lowest(p)<=n).sort((a,b)=>lowest(a)-lowest(b));
+ $("budgetResults").innerHTML=list.length?`<p class="muted">${tr("budgetMatch")}: ${money(n)}</p><div class="grid">${list.map(p=>`<div class="item"><div class="emoji">${p.icon}</div><h3>${name(p)}</h3><div class="price">${money(lowest(p))}</div><span class="tag">${tr("best")}</span></div>`).join("")}</div>`:`<div class="empty">${tr("noBudget")}</div>`;
+}
+function assistant(){
+ const q=$("assistantInput").value.trim().toLocaleLowerCase();
+ const keys=lang==="vi"?["tai nghe","chuột","bàn phím","điện thoại","pin","máy tính"]:["耳機","滑鼠","鍵盤","手機","行動電源","筆電"];
+ const idx=keys.findIndex(k=>q.includes(k));
+ if(!q){$("assistantReply").textContent=tr("assistantGreeting");return}
+ if(idx<0){$("assistantReply").textContent=tr("aiNoProduct");return}
+ const p=products[idx],nums=q.match(/\d[\d,]*/g),budget=nums?Number(nums[nums.length-1].replace(/,/g,"")):null;
+ let msg=`${tr("aiSuggest")}「${name(p)}」。${tr("aiCost")} ${money(lowest(p))}。`;
+ if(budget)msg+=lowest(p)<=budget?tr("within"):tr("over");
+ $("assistantReply").textContent=msg;
+}
+function switchTab(which){
+ document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+ document.querySelectorAll(".tab[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===which));
+ $("panel-"+which).classList.add("active");
+ if(which==="compare")renderCompare();
+}
+function translate(){
+ lang=lang==="vi"?"zh":"vi";document.documentElement.lang=lang==="vi"?"vi":"zh-Hant";
+ const ids=["tagline","eyebrow","heroTitle","heroText","tabSearch","tabCompare","tabBudget","tabAssistant","tabAbout","searchTitle","searchDesc","compareTitle","compareDesc","sampleNote","budgetTitle","budgetDesc","assistantTitle","assistantDesc","assistantGreeting","assistantNote","aboutTitle","techA","techAd","techB","techBd","techC","techCd","techD","techDd","demoNote","footer"];
+ ids.forEach(id=>{if($(id))$(id).innerHTML=tr(id)});
+ $("languageButton").textContent=tr("languageButton");
+ $("searchInput").placeholder=tr("searchPlaceholder");$("assistantInput").placeholder=tr("assistantPlaceholder");
+ $("searchButton").textContent=tr("searchButton");$("compareButton").textContent=tr("compareButton");$("budgetButton").textContent=tr("budgetButton");$("assistantButton").textContent=tr("assistantButton");
+ $("assistantReply").textContent=tr("assistantExample");
+ populateSelect();renderSearch();renderCompare();$("budgetResults").innerHTML="";
+}
+$("languageButton").addEventListener("click",translate);
+document.querySelectorAll(".tab[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+$("searchButton").addEventListener("click",renderSearch);
+$("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")renderSearch()});
+$("compareButton").addEventListener("click",renderCompare);
+$("productSelect").addEventListener("change",renderCompare);
+$("budgetButton").addEventListener("click",renderBudget);
+$("assistantButton").addEventListener("click",assistant);
+$("assistantInput").addEventListener("keydown",e=>{if(e.key==="Enter")assistant()});
+populateSelect();renderSearch();renderCompare();renderBudget();
+})();
+</script></body></html>
